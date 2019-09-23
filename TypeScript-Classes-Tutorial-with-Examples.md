@@ -307,7 +307,7 @@ let howard = new Employee("Howard", "Sales");
 console.log(howard.getElevatorPitch());
 console.log(howard.name); // Property 'name' is protected and only 
                           // accessible within class 'Person' and its subclasses.
-``
+```
 Notice that while we can’t use name from outside of Person, we can still use it from within an instance method of Employee because Employee derives from Person.
 Above code gives below compilation error:
 ```
