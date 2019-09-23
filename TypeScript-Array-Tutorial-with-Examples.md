@@ -29,6 +29,8 @@ Both methods produce the same output.
 1. Clone Array
 1. Merge Arrays
 
+Note: In order to run or execute source code examples of this tutorial, follow this post at https://www.javaguides.net/2019/09/install-typescript-compiler-and-run-code.html
+
 # 1. Creating an Array
 ## Example: Array inline declaration and initialization
 ```typescript
