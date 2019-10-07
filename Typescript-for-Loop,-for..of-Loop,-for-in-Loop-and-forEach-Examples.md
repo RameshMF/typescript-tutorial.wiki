@@ -5,7 +5,8 @@ In typescript, there are three types of for loops:
 1. for loop
 1. for..of loop
 1. for..in loop
-
+1. Difference between for..of vs. for..in statements
+1. Using forEach loop
 # 1. for loop Examples
 The for loop is used to execute a block of code a given number of times, which is specified by a condition.
 
@@ -16,6 +17,7 @@ for (first expression; second expression; third expression ) {
 }
 ```
 ## Simple for Loop Example
+Let's create a file "for-loops.ts" and add following code to it:
 ```typescript
 for(let i = 0; i < 5; i++){
     console.log("element " + i);
@@ -29,8 +31,11 @@ for (let index = 0; index < array.length; index++) {
     console.log(element);
 }
 ```
+
 Output:
 ```
+C:\typescript-tutorial> tsc for-loops.ts
+C:\typescript-tutorial> node for-loops.js
 element 0
 element 1
 element 2
@@ -40,6 +45,14 @@ element 4
 20
 30
 40
+```
+Loop over strings using for loop:
+```typescript
+// Using traditional for loop 
+let programmingLangs : string[] = ['C', 'C++', 'Java', 'JavaScript'];
+for (var i = 0; i < programmingLangs.length; i++) {
+    console.log(programmingLangs[i]);    
+}
 ```
 
 
@@ -53,7 +66,7 @@ for (let val of array) {
     console.log(val); // prints values: 10, 20, 30, 40
 }
 
-//Example of using 'for...of' to iterate over string.
+//Example of using 'for...of' to iterate over a string.
 let str = "Java Guides";
 
 for (let char of str) {
@@ -62,6 +75,8 @@ for (let char of str) {
 ```
 Output:
 ```
+C:\typescript-tutorial> tsc for-loops.ts
+C:\typescript-tutorial> node for-loops.js
 10
 20
 30
@@ -79,6 +94,14 @@ e
 s
 ```
 
+Loop over array of strings using for..of loop:
+```typescript
+// Using “for…of” loop
+let programmingLangs : string[] = ['C', 'C++', 'Java', 'JavaScript'];
+for(let element of programmingLangs){
+    console.log(element);
+}
+```
 
 # 3. for..in loop Examples
 The for...in loop iterates through a list or collection and returns an index on each iteration.
@@ -108,6 +131,8 @@ for (const key in user) {
 ```
 Output:
 ```
+C:\typescript-tutorial> tsc for-loops.ts
+C:\typescript-tutorial> node for-loops.js
 0
 10
 1
@@ -120,7 +145,7 @@ ramesh
 fadatare
 ramesh fadatare
 ```
-# for..of vs. for..in statements
+# 4. Difference between for..of vs. for..in statements
 Both for..of and for..in statements iterate over lists; the values iterated on are different though, for..in returns a list of keys on the object being iterated, whereas for..of returns a list of values of the numeric properties of the object being iterated.
 
 Here is an example that demonstrates this distinction:
@@ -134,4 +159,25 @@ for (let i in list) {
 for (let i of list) {
     console.log(i); // "4", "5", "6"
 }
+```
+# 5. Using forEach
+The forEach() method is an array method that is used to execute a function on each item in an array. 
+
+```typescript
+// Iterate Through Array
+let programmingLangs : string[] = ['C', 'C++', 'Java', 'JavaScript'];
+
+// using forEach() method
+programmingLangs.forEach(element => {
+    console.log(element);
+});
+```
+Output:
+```
+C:\typescript-tutorial> tsc for-loops.ts
+C:\typescript-tutorial> node for-loops.js
+C
+C++
+Java
+JavaScript
 ```
