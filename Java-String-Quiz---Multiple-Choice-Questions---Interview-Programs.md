@@ -40,7 +40,63 @@ s1 and s2 not equal
 s1 and s3 not equal
 ```
 
-# Q2 - 
+# Q2 - Consider the following program:
+```java
+public class Test {
+    public static void main(String[] args) {
+        String str = null;
+        System.out.println(str.valueOf(10));
+    }
+}
+```
+Which of the following statements correctly describes the behavior of this program?
+
+a) This program will result in a compiler error.
+
+b) This program will throw a NullPointerException.
+
+c) This program will print 10 in the console.
+
+d) This program will print null in the console.
+
+# Q3 - Consider the following program and predict the output:
+```
+public class Test {
+    public static void main(String[] args) {
+        String s = new String("5");
+        System.out.println(1 + 10 + s + 1 + 10);
+    }
+}
+```
+a) 11511
+
+b) 1105110
+
+c) 115110
+
+d) 27
+
+# Q4 - Consider the following program and predict its output:
+```java
+public class Test {
+    public static void main(String[] args) {
+        String str = null;
+        switch (str) { // #1
+            case "null":
+                System.out.println("null string"); // #2
+                break;
+        }
+    }
+}
+```
+a) This program results in a compiler error in statement #1.
+
+b) This program results in a compiler error in statement #2.
+
+c) This program results in throwing a NullPointerException.
+
+d) This program prints the following: null string.
+
 
 # Answers
 ## Q1
@@ -51,3 +107,26 @@ s1 and s2 not equal
 s1 and s3 equal
 ```
 JVM sets a constant pool in which it stores all the string constants used in the type. If two references are declared with a constant, then both refer to the same constant object. The == operator checks the similarity of objects itself (and not the values in it). Here, the first comparison is between two distinct objects, so we get s1 and s2 not equal. On the other hand, since references of s1 and s3 refer to the same object, we get s1 and s3 equal.
+
+## Q2
+Answer:
+```
+c) This program will print 10 in the console.
+```
+Explanation: The valueOf(int) method is a static method in String that returns the String representation of the integer value that is passed as its argument. Since calling a static method does not require dereferencing the reference variable on which it is called, this program does not throw a NullPointerException.
+
+## Q3
+Answer:
+```
+c) 115110
+```
+Explanation: The string concatenation operator works as follows: if both the operands are numbers, it performs the addition; otherwise it concats the arguments by calling the toString() method if needed. It evaluates from left to right. Hence, the expression in the program results in the string 115110.
+
+## Q4
+Answer:
+```
+c) This program results in throwing a NullPointerException.
+```
+If a null value is passed to a switch statement, it results in a NullPointerException.
+
+ 
