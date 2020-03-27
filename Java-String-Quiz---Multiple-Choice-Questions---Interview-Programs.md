@@ -97,7 +97,53 @@ c) This program results in throwing a NullPointerException.
 
 d) This program prints the following: null string.
 
+# Q5 - What will be the output of the below statements?
+```java
+public class Test {
 
+    public static void main(String[] args) {
+        String s1 = null;
+        System.out.println(s1); //line 2
+        System.out.println(s1.toString()); //line 3
+    }
+}
+```
+a) null null
+
+b) null NullPointerException
+
+c) NullPointerException NullPointerException
+
+d) None
+
+# Q6 - Select all the classes that extend the String class.
+
+a) StringBuffer
+
+b) StringBuilder
+
+c) StringWriter
+
+d) None
+
+# Q7 - What is the output of the following program?
+```java
+public class Test {
+
+    public static void main(String[] args) {
+        String s1 = "hello";
+        String s2 = new String("hello");
+
+        s2 = s2.intern();
+        System.out.println(s1 == s2);
+    }
+}
+```
+a) false
+
+b) true
+
+c) None
 # Answers
 ## Q1
 Answer:
@@ -129,4 +175,28 @@ c) This program results in throwing a NullPointerException.
 ```
 If a null value is passed to a switch statement, it results in a NullPointerException.
 
- 
+## Q5
+Answer:
+```
+b) null NullPointerException
+```
+Explanation: Line 2 will print null because println method has a null check like below.
+
+```java
+if (s == null) {
+    s = "null";
+}
+```
+
+## Q6
+```
+d) None
+```
+Explanation: The String is a final class, so you can't extend it.
+
+## Q7
+Answer:
+```
+b) true
+```
+Explanation: We know that the intern() method will return the String object reference from the string pool since we assign it back to s2 and now both s1 and s2 are having the same reference. It means that s1 and s2 references pointing to same object.
