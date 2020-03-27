@@ -296,3 +296,77 @@ e) RUNNABLE
 b) EXECUTING
 ```
 Explanation - A thread can be in one of the following states (as defined in the java.lang.Thread.State enumeration): NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, and TERMINATED.
+
+# Q9 - Consider the following program:
+```java
+class Worker extends Thread {
+    @Override
+    public void run() {
+        System.out.println(Thread.currentThread().getName());
+    }
+}
+
+public class Master {
+    public static void main(String[] args) throws InterruptedException {
+        Thread.currentThread().setName("Master ");
+        Thread worker = new Worker();
+        worker.setName("Worker ");
+        worker.start();
+        Thread.currentThread().join();
+        System.out.println(Thread.currentThread().getName());
+    }
+}
+```
+Which one of the following options correctly describes the behavior of this program?
+
+a) When executed, the program prints the following: “Worker Master ”.
+
+b) When executed, the program prints “Worker ”, and after that the program hangs (i.e., does not terminate).
+
+c) When executed, the program prints “Worker ” and then terminates.
+
+d) When executed, the program throws IllegalMonitorStateException.
+
+e) The program does not compile and fails with multiple compiler errors.
+
+## Answer
+```
+b) When executed, the program prints "Worker" and then the program hangs (i.e., does not terminate).
+```
+Explanation - The statement Thread.currentThread() in the main() method refers to the “Master” thread. Calling the join()
+method on itself means that the thread waits itself to complete, which would never happen, so this program
+hangs (and does not terminate).
+
+# Q10 - Consider the following program and choose the correct option describing its behavior.
+```java
+public class ThreadTest {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(() - > {
+            System.out.print("t1 ");
+        });
+
+        Thread t2 = new Thread(() - > {
+            System.out.print("t2 ");
+        });
+        t1.start();
+        t1.sleep(5000);
+        t2.start();
+        t2.sleep(5000);
+        System.out.println("main ");
+    }
+}
+```
+A. t1 t2 main
+
+B. t1 main t2
+
+C. main t2 t1
+
+D. This program results in a compiler error.
+
+E. This program throws a runtime error.
+
+## Answer
+```
+A. t1 t2 main
+```
