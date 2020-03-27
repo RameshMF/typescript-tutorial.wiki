@@ -117,7 +117,6 @@ D) An exception is thrown at runtime
 
 # 5.  Given the code fragment:
 ```java
-package net.javaguides.jsoup;
 
 import java.io.Closeable;
 import java.io.IOException;
