@@ -116,7 +116,7 @@ B) false
 C) 1
 
 # 5.  Given the code fragment:
-```
+```java
 public class TestFun {
     public static void main(String[] args) {
         List<Integer> nums = Arrays.asList(1,2,3,4,5);
