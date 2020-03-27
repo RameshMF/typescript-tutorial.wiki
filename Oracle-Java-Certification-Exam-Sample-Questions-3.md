@@ -53,6 +53,7 @@ C)
 byte b3 = 0b1001;
 ```
 # 3. Given the fragment:
+```java
 public class MathFun {
     public static void main(String[] args) {
         int number1 = 0b0111;
