@@ -144,6 +144,27 @@ a) false
 b) true
 
 c) None
+
+# Q7 - What will be the output of below statements?
+```java
+public class Test {
+
+    public static void main(String[] args) {
+        String s1 = "abc";
+        StringBuffer s2 = new StringBuffer(s1);
+        System.out.println(s1.equals(s2));
+    }
+}
+```
+a) false
+
+b) true
+
+c) ClassCastException at runtime
+
+d) Compile time error
+
+
 # Answers
 ## Q1
 Answer:
@@ -200,3 +221,10 @@ Answer:
 b) true
 ```
 Explanation: We know that the intern() method will return the String object reference from the string pool since we assign it back to s2 and now both s1 and s2 are having the same reference. It means that s1 and s2 references pointing to same object.
+
+## Q8
+Answer
+```
+a) false
+```
+Explanation: It will print false because s2 is not of type String. If you will look at the equals method implementation in the String class, you will find a check using instanceof operator to check if the type of passed object is String? If not, then return false.
