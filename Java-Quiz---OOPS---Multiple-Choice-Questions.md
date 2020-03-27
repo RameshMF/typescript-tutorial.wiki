@@ -191,6 +191,69 @@ In Derived.foo(): hi
 
 d) This program throws a NullPointerException.
 
+# Q7 - Which one of the following relationships describes the OO design concept of “composition”?
+```
+a) is-a
+b) is-a-kind-of
+c) has-a
+d) is-implemented-in-terms-of
+e) composed-as
+```
+# Q7 - What will be the output of this program?
+```java
+class Color {
+    int red, green, blue;
+
+    void Color() {
+        red = 10;
+        green = 10;
+        blue = 10;
+    }
+
+    void printColor() {
+        System.out.println("red: " + red + " green: " + green + " blue: " + blue);
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Color color = new Color();
+        color.printColor();
+    }
+}
+```
+A. Compiler error: no constructor provided for the class.
+
+B. Compiles without errors, and when run, it prints the following: red: 0 green: 0 blue: 0.
+
+C. Compiles without errors, and when run, it prints the following: red: 10 green: 10 blue: 10.
+
+D. Compiles without errors, and when run, crashes by throwing NullPointerException.
+
+# Q8 - Look at the following code and choose the right option for the word <access-modifier>:
+```java
+// Shape.java
+public class Shape {
+    protected void display() {
+        System.out.println("Display-base");
+    }
+}
+// Circle.java
+public class Circle extends Shape { <
+    < access - modifier > void display() {
+        System.out.println("Display-derived");
+    }
+}
+```
+a. Only protected can be used.
+
+B. public and protected both can be used.
+
+C. public, protected, and private can be used.
+
+d. Only public can be used.
+
+
 # Answers
 ## Q1
 Answer : 
@@ -239,3 +302,28 @@ Explanation: In this program, the SuperClass constructor calls the method foo() 
 
 When the derived class object is created, first the base class constructor is called, followed by the call to the derived class constructor. Note that the member variable is initialized only in the derived class constructor. Thus, when the base class constructor executes, the derived class constructor has not initialized the member variable to “HI” yet. So this
 program results in a NullReferenceException.
+
+## Q6 
+Answer:
+```
+c) has-a
+```
+Composition is a design concept that refers to the has-a relationship.
+
+## Q7
+Answer: 
+```
+B. Compiles without errors, and when run, it prints the following: red: 0 green: 0 blue: 0.
+```
+Explanation - Note that a constructor does not have a return type; if a return type is provided, it is treated as a method in
+that class. In this case, since Color had void return type, it became a method named Color() in the Color class,
+with the default Color constructor provided by the compiler. By default, data values are initialized to zero, hence
+the output.)
+
+## Q8 
+Answer: 
+```
+B. public and protected both can be used.
+```
+
+(You can provide only a less restrictive or same-access modifier when overriding a method.)
